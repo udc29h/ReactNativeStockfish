@@ -78,8 +78,8 @@ android/keystores/debug.keystore
 lib/
 
 # React Native Codegen
-ios/generated
-android/generated
+# ios/generated
+# android/generated
 
 # Generated NNUE file
 *.nnue

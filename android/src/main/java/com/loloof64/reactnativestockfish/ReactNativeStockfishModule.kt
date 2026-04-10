@@ -3,6 +3,7 @@ package com.loloof64.reactnativestockfish
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.annotations.ReactModule
 import com.facebook.react.modules.core.DeviceEventManagerModule
+import com.facebook.fbreact.specs.NativeReactNativeStockfishSpec
 
 import kotlinx.coroutines.*
 
