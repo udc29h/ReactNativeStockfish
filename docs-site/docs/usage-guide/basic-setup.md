@@ -12,7 +12,7 @@ This guide shows you how to set up the Stockfish hook in your React component.
 ```tsx
 import { useEffect, useState, useCallback } from 'react';
 import { View, Text } from 'react-native';
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 
 function ChessScreen() {
   const [engineReady, setEngineReady] = useState(false);

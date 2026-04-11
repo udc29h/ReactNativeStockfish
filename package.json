@@ -1,5 +1,5 @@
 {
-  "name": "@loloof64/react-native-stockfish",
+  "name": "@udaychauhan/react-native-stockfish",
   "version": "0.3.3",
   "description": "Use stockfish chess engine in your React Native application.",
   "main": "./lib/module/index.js",
@@ -32,7 +32,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "example": "yarn workspace @loloof64/react-native-stockfish-example",
+    "example": "yarn workspace @udaychauhan/react-native-stockfish-example",
     "test": "jest",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
@@ -47,14 +47,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/loloof64/ReactNativeStockfish.git"
+    "url": "git+https://github.com/udc29h/ReactNativeStockfish.git"
   },
-  "author": "laurent bernabé <laurent.bernabe@gmail.com> (https://github.com/loloof64)",
+  "author": "Uday Chauhan (https://github.com/udc29h)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/loloof64/ReactNativeStockfish/issues"
+    "url": "https://github.com/udc29h/ReactNativeStockfish/issues"
   },
-  "homepage": "https://github.com/loloof64/ReactNativeStockfish#readme",
+  "homepage": "https://github.com/udc29h/ReactNativeStockfish#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -160,7 +160,7 @@
       "android": "android/generated"
     },
     "android": {
-      "javaPackageName": "com.loloof64.reactnativestockfish"
+      "javaPackageName": "com.uday.reactnativestockfish"
     },
     "includesGeneratedCode": true
   },

@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "@loloof64/react-native-stockfish": ["./src/index"]
+      "@udaychauhan/react-native-stockfish": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

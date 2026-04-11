@@ -31,7 +31,7 @@ def getExtOrIntegerDefault(name) {
 }
 
 android {
-  namespace "com.loloof64.reactnativestockfish"
+  namespace "com.uday.reactnativestockfish"
 
   compileSdkVersion getExtOrIntegerDefault("compileSdkVersion")
 

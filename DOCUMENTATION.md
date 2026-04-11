@@ -1,4 +1,4 @@
-# @loloof64/react-native-stockfish — Complete Documentation
+# @udaychauhan/react-native-stockfish — Complete Documentation
 
 > **Version**: 0.3.3 · **Stockfish Engine**: 17 · **Architecture**: React Native TurboModule (New Architecture)
 > **Platforms**: Android & iOS · **License**: MIT
@@ -34,7 +34,7 @@
 
 ## Overview
 
-`@loloof64/react-native-stockfish` is a React Native library that embeds the **Stockfish 17** chess engine directly into your mobile application. It exposes a simple React hook — `useStockfish` — that lets you:
+`@udaychauhan/react-native-stockfish` is a React Native library that embeds the **Stockfish 17** chess engine directly into your mobile application. It exposes a simple React hook — `useStockfish` — that lets you:
 
 - **Start and stop** the Stockfish engine
 - **Send UCI commands** to the engine (positions, analysis, move searches, etc.)
@@ -89,10 +89,10 @@ graph TB
 
 ```bash
 # Using npm
-npm install @loloof64/react-native-stockfish
+npm install @udaychauhan/react-native-stockfish
 
 # Using yarn
-yarn add @loloof64/react-native-stockfish
+yarn add @udaychauhan/react-native-stockfish
 ```
 
 ### iOS Additional Step
@@ -122,7 +122,7 @@ cd ios && pod install
 The primary (and only) export of the library. A React hook that manages the Stockfish engine lifecycle.
 
 ```typescript
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 ```
 
 #### Parameters
@@ -274,7 +274,7 @@ Stockfish communicates using the **Universal Chess Interface (UCI)** protocol. H
 
 ```tsx
 import { useEffect, useState, useCallback } from 'react';
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 
 function ChessScreen() {
   const [engineOutput, setEngineOutput] = useState<string[]>([]);

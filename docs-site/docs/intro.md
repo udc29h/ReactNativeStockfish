@@ -4,14 +4,14 @@ slug: /
 title: Overview
 ---
 
-# @loloof64/react-native-stockfish
+# @udaychauhan/react-native-stockfish
 
 > **Version**: 0.3.3 · **Stockfish Engine**: 17 · **Architecture**: React Native TurboModule (New Architecture)  
 > **Platforms**: Android & iOS · **License**: MIT
 
 ## What is this library?
 
-`@loloof64/react-native-stockfish` is a React Native library that embeds the **Stockfish 17** chess engine directly into your mobile application. It exposes a simple React hook — `useStockfish` — that lets you:
+`@udaychauhan/react-native-stockfish` is a React Native library that embeds the **Stockfish 17** chess engine directly into your mobile application. It exposes a simple React hook — `useStockfish` — that lets you:
 
 - **Start and stop** the Stockfish engine
 - **Send UCI commands** to the engine (positions, analysis, move searches, etc.)
@@ -62,7 +62,7 @@ graph TB
 
 ```tsx
 import { useEffect, useCallback } from 'react';
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 
 function ChessScreen() {
   const { stockfishLoop, stopStockfish, sendCommandToStockfish } = useStockfish({

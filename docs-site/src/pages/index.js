@@ -106,7 +106,7 @@ export default function Home() {
                 marginTop: '1rem',
               }}
             >
-              npm install @loloof64/react-native-stockfish
+              npm install @udaychauhan/react-native-stockfish
             </pre>
           </div>
         </section>

@@ -1,4 +1,4 @@
-package com.loloof64.reactnativestockfish
+package com.uday.reactnativestockfish
 
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.annotations.ReactModule

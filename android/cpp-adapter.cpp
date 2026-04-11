@@ -7,13 +7,13 @@ char conv_buffer[STR_SIZE + 1];
 char err_conv_buffer[STR_SIZE + 1];
 
 extern "C" JNIEXPORT jdouble JNICALL
-Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_main(JNIEnv *env, jclass type)
+Java_com_uday_reactnativestockfish_ReactNativeStockfishModule_main(JNIEnv *env, jclass type)
 {
     return reactnativestockfish::stockfish_main();
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_stdinWrite(JNIEnv *env, jclass type, jstring command)
+Java_com_uday_reactnativestockfish_ReactNativeStockfishModule_stdinWrite(JNIEnv *env, jclass type, jstring command)
 {
     ssize_t result;
 
@@ -32,7 +32,7 @@ Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_stdinWrite(JNI
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_stdoutRead(JNIEnv *env, jclass type)
+Java_com_uday_reactnativestockfish_ReactNativeStockfishModule_stdoutRead(JNIEnv *env, jclass type)
 {
     char *output = reactnativestockfish::stockfish_stdout_read();
     // An error occured
@@ -47,7 +47,7 @@ Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_stdoutRead(JNI
 }
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_loloof64_reactnativestockfish_ReactNativeStockfishModule_stderrRead(JNIEnv *env, jclass type)
+Java_com_uday_reactnativestockfish_ReactNativeStockfishModule_stderrRead(JNIEnv *env, jclass type)
 {
     char *output = reactnativestockfish::stockfish_stderr_read();
     // An error occured

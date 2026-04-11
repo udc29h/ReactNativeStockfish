@@ -15,10 +15,10 @@ const config = {
 
   url: isVercel
     ? 'https://react-native-stockfish.vercel.app'
-    : 'https://loloof64.github.io',
+    : 'https://udc29h.github.io',
   baseUrl: isVercel ? '/' : '/ReactNativeStockfish/',
 
-  organizationName: 'loloof64',
+  organizationName: 'udc29h',
   projectName: 'ReactNativeStockfish',
 
   onBrokenLinks: 'throw',
@@ -42,7 +42,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           editUrl:
-            'https://github.com/loloof64/ReactNativeStockfish/tree/develop/docs-site/',
+            'https://github.com/udc29h/ReactNativeStockfish/tree/develop/docs-site/',
         },
         blog: false, // Disable blog
         theme: {
@@ -73,12 +73,12 @@ const config = {
             label: 'Documentation',
           },
           {
-            href: 'https://www.npmjs.com/package/@loloof64/react-native-stockfish',
+            href: 'https://www.npmjs.com/package/@udaychauhan/react-native-stockfish',
             label: 'npm',
             position: 'right',
           },
           {
-            href: 'https://github.com/loloof64/ReactNativeStockfish',
+            href: 'https://github.com/udc29h/ReactNativeStockfish',
             label: 'GitHub',
             position: 'right',
           },
@@ -109,11 +109,11 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/loloof64/ReactNativeStockfish',
+                href: 'https://github.com/udc29h/ReactNativeStockfish',
               },
               {
                 label: 'npm',
-                href: 'https://www.npmjs.com/package/@loloof64/react-native-stockfish',
+                href: 'https://www.npmjs.com/package/@udaychauhan/react-native-stockfish',
               },
               {
                 label: 'Stockfish',
@@ -135,7 +135,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Laurent Bernabé. MIT License. Built with Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Uday Chauhan. MIT License. Built with Docusaurus.`,
       },
       prism: {
         theme: prismThemes.github,

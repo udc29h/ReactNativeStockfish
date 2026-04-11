@@ -9,10 +9,10 @@ title: Installation
 
 ```bash
 # Using npm
-npm install @loloof64/react-native-stockfish
+npm install @udaychauhan/react-native-stockfish
 
 # Using yarn
-yarn add @loloof64/react-native-stockfish
+yarn add @udaychauhan/react-native-stockfish
 ```
 
 ## iOS Additional Step

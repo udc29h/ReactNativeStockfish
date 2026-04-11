@@ -10,7 +10,7 @@ The library exports a single React hook: `useStockfish`.
 ## `useStockfish(options)`
 
 ```typescript
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 ```
 
 ### Parameters

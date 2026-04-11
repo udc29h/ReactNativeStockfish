@@ -8,7 +8,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { useStockfish } from '@loloof64/react-native-stockfish';
+import { useStockfish } from '@udaychauhan/react-native-stockfish';
 
 // ─── Chess Piece Unicode Symbols ─────────────────────────────────────────────
 const PIECE_SYMBOLS: Record<string, string> = {

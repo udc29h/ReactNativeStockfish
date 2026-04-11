@@ -1,4 +1,4 @@
-package loloof64.reactnativestockfish.example
+package com.uday.reactnativestockfish.example
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

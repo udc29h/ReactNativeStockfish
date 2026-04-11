@@ -1,4 +1,4 @@
-package loloof64.reactnativestockfish.example
+package com.uday.reactnativestockfish.example
 
 import android.app.Application
 import com.facebook.react.PackageList
