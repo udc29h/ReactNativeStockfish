@@ -1,6 +1,8 @@
 // @ts-check
 import { themes as prismThemes } from 'prism-react-renderer';
 
+const isVercel = process.env.VERCEL === '1';
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'React Native Stockfish',
@@ -11,8 +13,10 @@ const config = {
     v4: true,
   },
 
-  url: 'https://loloof64.github.io',
-  baseUrl: '/ReactNativeStockfish/',
+  url: isVercel
+    ? 'https://react-native-stockfish.vercel.app'
+    : 'https://loloof64.github.io',
+  baseUrl: isVercel ? '/' : '/ReactNativeStockfish/',
 
   organizationName: 'loloof64',
   projectName: 'ReactNativeStockfish',
