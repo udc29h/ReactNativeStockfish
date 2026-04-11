@@ -89,3 +89,8 @@ example/build_output.txt
 Gemfile.lock
 Podfile.lock
 *.xcworkspace/
+
+# Docusaurus
+docs-site/node_modules/
+docs-site/build/
+docs-site/.docusaurus/

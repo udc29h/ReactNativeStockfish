@@ -24,6 +24,12 @@ export default defineConfig([
     },
   },
   {
-    ignores: ['node_modules/', 'lib/'],
+    files: ['docs-site/**'],
+    rules: {
+      'react-native/no-inline-styles': 'off',
+    },
+  },
+  {
+    ignores: ['node_modules/', 'lib/', 'docs-site/.docusaurus/'],
   },
 ]);
