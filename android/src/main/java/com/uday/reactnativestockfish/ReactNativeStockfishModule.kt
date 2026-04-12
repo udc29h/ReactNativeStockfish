@@ -11,15 +11,16 @@ import kotlinx.coroutines.*
 class ReactNativeStockfishModule(reactContext: ReactApplicationContext) :
   NativeReactNativeStockfishSpec(reactContext) {
 
-  private val mainCoroutineScope = CoroutineScope(Dispatchers.Default)
-  private val outputReaderCoroutineScope = CoroutineScope(Dispatchers.Default)
-  private val errorReaderCoroutineScope = CoroutineScope(Dispatchers.Default)
+  private val mainCoroutineScope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+  
+  private var stockfishLoopJob: Job? = null
+  private var outputReaderJob: Job? = null
+  private var errorReaderJob: Job? = null
 
   external fun main()
   external fun stdoutRead(): String?
   external fun stderrRead(): String?
   external fun stdinWrite(command: String)
-
 
   override fun getName(): String {
     return NAME
@@ -31,12 +32,22 @@ class ReactNativeStockfishModule(reactContext: ReactApplicationContext) :
 
   override fun stockfishLoop() {
     val delayTimeMs = 15L
-    mainCoroutineScope.launch { 
+    
+    // Stop any existing instance before starting a new one
+    stopStockfish()
+
+    stockfishLoopJob = mainCoroutineScope.launch { 
       delay(delayTimeMs)
-      main()
+      try {
+        main()
+      } finally {
+        // Ensure we signal that it's stopped if it finished naturally
+        cancelJobs()
+      }
     }
-    outputReaderCoroutineScope.launch {
-      while (true) {
+
+    outputReaderJob = mainCoroutineScope.launch {
+      while (isActive) {
         val reactIsNotReady = reactApplicationContext.currentActivity == null
         if (reactIsNotReady) {
           delay(delayTimeMs)
@@ -52,8 +63,9 @@ class ReactNativeStockfishModule(reactContext: ReactApplicationContext) :
           .emit("stockfish-output", output)
       }
     }
-    errorReaderCoroutineScope.launch {
-      while (true) {
+
+    errorReaderJob = mainCoroutineScope.launch {
+      while (isActive) {
         val reactIsNotReady = reactApplicationContext.currentActivity == null
         if (reactIsNotReady) {
           delay(delayTimeMs)
@@ -76,9 +88,24 @@ class ReactNativeStockfishModule(reactContext: ReactApplicationContext) :
   }
 
   override fun stopStockfish() {
-    outputReaderCoroutineScope.cancel()
-    errorReaderCoroutineScope.cancel()
     sendCommandToStockfish("quit\n")
+    cancelJobs()
+  }
+
+  private fun cancelJobs() {
+    stockfishLoopJob?.cancel()
+    outputReaderJob?.cancel()
+    errorReaderJob?.cancel()
+    
+    stockfishLoopJob = null
+    outputReaderJob = null
+    errorReaderJob = null
+  }
+
+  override fun invalidate() {
+    super.invalidate()
+    stopStockfish()
+    mainCoroutineScope.cancel()
   }
 
   companion object {

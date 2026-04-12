@@ -13,7 +13,15 @@ bool FakeStream::try_get_line(std::string& val) {
 void FakeStream::close() {
     std::lock_guard<std::mutex> lock(mutex_guard);
     closed = true;
-    mutex_signal.notify_one();
+    mutex_signal.notify_all();
+}
+
+void FakeStream::reset() {
+    std::lock_guard<std::mutex> lock(mutex_guard);
+    closed = false;
+    while (!string_queue.empty()) {
+        string_queue.pop();
+    }
 }
 bool FakeStream::is_closed() { return closed; }
 

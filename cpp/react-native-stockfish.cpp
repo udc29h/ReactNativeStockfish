@@ -19,6 +19,10 @@ namespace reactnativestockfish
 
 	int stockfish_main()
 	{
+		fakein.reset();
+		fakeout.reset();
+		fakeerr.reset();
+
 		int argc = 1;
 		char *argv[] = {(char *)""};
 		int exitCode = stockfish_core(argc, argv);

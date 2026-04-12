@@ -26,10 +26,7 @@ RCT_EXPORT_MODULE(ReactNativeStockfish);
 
 // Start Stockfish in a background thread
 RCT_EXPORT_METHOD(stockfishLoop) {
-    if (stockfishThread && stockfishThread.isExecuting) {
-        RCTLogInfo(@"Stockfish is already running. Ignoring start request.");
-        return;
-    }
+    [self stopStockfish];
 
     shouldStopStockfish = NO;
     stockfishThread = [[NSThread alloc] initWithTarget:self selector:@selector(runStockfish) object:nil];
@@ -142,6 +139,10 @@ RCT_EXPORT_METHOD(sendCommandToStockfish:(NSString *)command) {
 // Stop the Stockfish thread and timers
 RCT_EXPORT_METHOD(stopStockfish) {
     [self stopTimers];
+
+    reactnativestockfish::fakeout.close();
+    reactnativestockfish::fakeerr.close();
+    reactnativestockfish::fakein.close();
     if (stockfishThread && stockfishThread.isExecuting) {
         shouldStopStockfish = YES;
 
