@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Dimensions,
   StatusBar,
+  TextInput,
 } from 'react-native';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useStockfish } from '@udaychauhan/react-native-stockfish';
@@ -27,7 +28,8 @@ const PIECE_SYMBOLS: Record<string, string> = {
 };
 
 // ─── Constants ───────────────────────────────────────────────────────────────
-const INITIAL_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const INITIAL_FEN =
+  'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5';
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
 
@@ -144,15 +146,18 @@ export default function App() {
   const [pendingEngineMove, setPendingEngineMove] = useState<string | null>(
     null
   );
+  const [fenInput, setFenInput] = useState<string>(INITIAL_FEN);
+  const [depthInput, setDepthInput] = useState<string>('32');
 
   // ── Game state ref (always current, no stale closures) ─────────────────────
+  const initialFenParts = INITIAL_FEN.split(' ');
   const gameRef = useRef<GameState>({
     board: fenToBoard(INITIAL_FEN),
-    activeColor: 'w',
-    castling: 'KQkq',
-    enPassant: '-',
-    halfMove: 0,
-    fullMove: 1,
+    activeColor: (initialFenParts[1] === 'b' ? 'b' : 'w') as 'w' | 'b',
+    castling: initialFenParts[2] || '-',
+    enPassant: initialFenParts[3] || '-',
+    halfMove: parseInt(initialFenParts[4] || '0', 10) || 0,
+    fullMove: parseInt(initialFenParts[5] || '1', 10) || 1,
   });
 
   const scrollRef = useRef<ScrollView>(null);
@@ -524,13 +529,14 @@ export default function App() {
   // ── New game ───────────────────────────────────────────────────────────────
   const handleNewGame = useCallback(() => {
     const freshBoard = fenToBoard(INITIAL_FEN);
+    const parts = INITIAL_FEN.split(' ');
     gameRef.current = {
       board: freshBoard,
-      activeColor: 'w',
-      castling: 'KQkq',
-      enPassant: '-',
-      halfMove: 0,
-      fullMove: 1,
+      activeColor: (parts[1] === 'b' ? 'b' : 'w') as 'w' | 'b',
+      castling: parts[2] || '-',
+      enPassant: parts[3] || '-',
+      halfMove: parseInt(parts[4] || '0', 10) || 0,
+      fullMove: parseInt(parts[5] || '1', 10) || 1,
     };
     setBoard(freshBoard);
     setSelectedSquare(null);
@@ -560,12 +566,13 @@ export default function App() {
     sendCommandToStockfish(`position fen ${fen}\n`);
     addLog(`▶ position fen ${fen}`);
 
-    sendCommandToStockfish('go depth 15\n');
-    addLog('▶ go depth 15');
+    const targetDepth = parseInt(depthInput, 10) || 15;
+    sendCommandToStockfish(`go depth ${targetDepth}\n`);
+    addLog(`▶ go depth ${targetDepth}`);
 
     setThinking(true);
     setGameStatus('Analyzing...');
-  }, [sendCommandToStockfish, addLog]);
+  }, [sendCommandToStockfish, addLog, depthInput]);
 
   // ── Render a single square ─────────────────────────────────────────────────
   const renderSquare = (row: number, col: number) => {
@@ -673,6 +680,58 @@ export default function App() {
           <Text style={styles.bestMoveValue}>{lastBestMove}</Text>
         </View>
       )}
+
+      {/* FEN & Depth Config */}
+      <View style={styles.configContainer}>
+        <TextInput
+          style={styles.fenInput}
+          value={fenInput}
+          onChangeText={setFenInput}
+          placeholder="Enter FEN Position"
+          placeholderTextColor={COLORS.textDim}
+        />
+        <View style={styles.row}>
+          <TextInput
+            style={styles.depthInput}
+            value={depthInput}
+            onChangeText={setDepthInput}
+            placeholder="Depth"
+            keyboardType="numeric"
+            placeholderTextColor={COLORS.textDim}
+          />
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => {
+              try {
+                const newBoard = fenToBoard(fenInput);
+                const parts = fenInput.split(' ');
+                const activeColor = parts[1] === 'b' ? 'b' : 'w';
+                gameRef.current = {
+                  board: newBoard,
+                  activeColor: activeColor as 'w' | 'b',
+                  castling: parts[2] || 'KQkq',
+                  enPassant: parts[3] || '-',
+                  halfMove: parseInt(parts[4] || '0', 10) || 0,
+                  fullMove: parseInt(parts[5] || '1', 10) || 1,
+                };
+                setBoard(newBoard);
+                setGameStatus(
+                  `Loaded FEN (${activeColor === 'w' ? 'White' : 'Black'} to move)`
+                );
+                setSelectedSquare(null);
+                setLastMove(null);
+                setLastBestMove(null);
+                setEvaluation(null);
+                setThinking(false);
+              } catch (e) {
+                addLog('⚠ Invalid FEN');
+              }
+            }}
+          >
+            <Text style={styles.buttonText}>Load FEN</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
 
       {/* Action Buttons */}
       <View style={styles.buttonRow}>
@@ -869,6 +928,39 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 14,
     fontWeight: '600',
+  },
+  configContainer: {
+    width: BOARD_SIZE,
+    marginBottom: 12,
+    gap: 8,
+  },
+  fenInput: {
+    backgroundColor: COLORS.surface,
+    color: COLORS.text,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceLight,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 12,
+    fontFamily: 'monospace',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+  },
+  depthInput: {
+    backgroundColor: COLORS.surface,
+    color: COLORS.text,
+    borderWidth: 1,
+    borderColor: COLORS.surfaceLight,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 12,
+    fontWeight: '600',
+    flex: 1,
   },
   logContainer: {
     flex: 1,
