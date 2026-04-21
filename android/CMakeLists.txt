@@ -3,6 +3,7 @@ project(ReactNativeStockfish)
 
 set (CMAKE_VERBOSE_MAKEFILE ON)
 set (CMAKE_CXX_STANDARD 17)
+add_definitions(-DUSE_PTHREADS)
 
 # Include stockfish NNUE
 set (NNUE_NAME_BIG nn-1111cefa1111.nnue)
